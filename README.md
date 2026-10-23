@@ -113,6 +113,8 @@ python run_app.py
 
 The banner above represents the project identity. You can replace it later with real screenshots from the app UI once you capture them.
 
+For a client-facing overview of the problem, workflow, components, and data boundaries, see the [Client Architecture Overview](docs/CLIENT_ARCHITECTURE.md).
+
 ## Roadmap
 
 - improve bank layout coverage
