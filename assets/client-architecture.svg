@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Statement Verification System - client architecture</title>
+  <desc id="desc">Offline desktop workflow from bank statement PDFs through local extraction, validation, staff review, and Excel or Tally export, with office data stored in a controlled office folder.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eaf2f8"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#102a43"/>
+      <stop offset="1" stop-color="#0b5b85"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#52748e"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#16865b"/>
+    </marker>
+    <style>
+      .title { font: 700 34px 'Segoe UI', Arial, sans-serif; fill: #fff; }
+      .subtitle { font: 400 17px 'Segoe UI', Arial, sans-serif; fill: #dbeafe; }
+      .section { font: 700 16px 'Segoe UI', Arial, sans-serif; fill: #334155; letter-spacing: 1.5px; }
+      .boxTitle { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #102a43; }
+      .body { font: 400 14px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .small { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #64748b; }
+      .whiteTitle { font: 700 16px 'Segoe UI', Arial, sans-serif; fill: #fff; }
+      .whiteBody { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #dbeafe; }
+      .pill { font: 700 12px 'Segoe UI', Arial, sans-serif; fill: #166534; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#background)"/>
+  <rect width="1440" height="120" fill="url(#header)"/>
+  <text x="56" y="56" class="title">Statement Verification System</text>
+  <text x="58" y="88" class="subtitle">From bank-statement PDFs to checked, reviewable accounting data — processed locally</text>
+  <rect x="1180" y="38" width="204" height="42" rx="21" fill="#14532d" opacity="0.95"/>
+  <circle cx="1204" cy="59" r="6" fill="#4ade80"/>
+  <text x="1220" y="64" class="whiteTitle">OFFLINE WORKFLOW</text>
+
+  <text x="56" y="160" class="section">THE BUSINESS FLOW</text>
+
+  <!-- Main process cards -->
+  <g filter="url(#shadow)">
+    <rect x="56" y="190" width="230" height="174" rx="16" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="56" y="190" width="230" height="9" rx="5" fill="#64748b"/>
+    <rect x="313" y="190" width="230" height="174" rx="16" fill="#fff" stroke="#bfdbfe"/>
+    <rect x="313" y="190" width="230" height="9" rx="5" fill="#0284c7"/>
+    <rect x="570" y="190" width="230" height="174" rx="16" fill="#fff" stroke="#bfdbfe"/>
+    <rect x="570" y="190" width="230" height="9" rx="5" fill="#2563eb"/>
+    <rect x="827" y="190" width="230" height="174" rx="16" fill="#fff" stroke="#fde68a"/>
+    <rect x="827" y="190" width="230" height="9" rx="5" fill="#d97706"/>
+    <rect x="1084" y="190" width="300" height="174" rx="16" fill="#fff" stroke="#bbf7d0"/>
+    <rect x="1084" y="190" width="300" height="9" rx="5" fill="#16a34a"/>
+  </g>
+
+  <!-- Card 1 -->
+  <circle cx="88" cy="231" r="18" fill="#e2e8f0"/>
+  <text x="88" y="237" text-anchor="middle" class="boxTitle">1</text>
+  <text x="116" y="237" class="boxTitle">Staff input</text>
+  <text x="78" y="278" class="body">Select client and PDF</text>
+  <text x="78" y="301" class="body">Choose statement period</text>
+  <text x="78" y="324" class="body">Provide password if needed</text>
+  <text x="78" y="349" class="small">Windows desktop application</text>
+
+  <!-- Card 2 -->
+  <circle cx="345" cy="231" r="18" fill="#dbeafe"/>
+  <text x="345" y="237" text-anchor="middle" class="boxTitle">2</text>
+  <text x="373" y="237" class="boxTitle">Read the PDF</text>
+  <text x="335" y="278" class="body">Extract embedded text</text>
+  <text x="335" y="301" class="body">Use local OCR for scans</text>
+  <text x="335" y="324" class="body">Recognize bank layout</text>
+  <text x="335" y="349" class="small">Runs on the user's computer</text>
+
+  <!-- Card 3 -->
+  <circle cx="602" cy="231" r="18" fill="#dbeafe"/>
+  <text x="602" y="237" text-anchor="middle" class="boxTitle">3</text>
+  <text x="630" y="237" class="boxTitle">Check transactions</text>
+  <text x="592" y="278" class="body">Identify dates and amounts</text>
+  <text x="592" y="301" class="body">Merge overlapping statements</text>
+  <text x="592" y="324" class="body">Verify running balances</text>
+  <text x="592" y="349" class="small">Flag exceptions for attention</text>
+
+  <!-- Card 4 -->
+  <circle cx="859" cy="231" r="18" fill="#fef3c7"/>
+  <text x="859" y="237" text-anchor="middle" class="boxTitle">4</text>
+  <text x="887" y="237" class="boxTitle">Staff review</text>
+  <text x="849" y="278" class="body">Inspect amber/red rows</text>
+  <text x="849" y="301" class="body">Correct or confirm entries</text>
+  <text x="849" y="324" class="body">Resolve red issues to export</text>
+  <text x="849" y="349" class="small">Human review remains essential</text>
+
+  <!-- Card 5 -->
+  <circle cx="1116" cy="231" r="18" fill="#dcfce7"/>
+  <text x="1116" y="237" text-anchor="middle" class="boxTitle">5</text>
+  <text x="1144" y="237" class="boxTitle">Accounting outputs</text>
+  <text x="1114" y="278" class="body">Excel workbook with summaries</text>
+  <text x="1114" y="301" class="body">Optional Tally XML</text>
+  <text x="1114" y="324" class="body">Saved to staff-selected location</text>
+  <text x="1114" y="349" class="small">Ready for review and handoff</text>
+
+  <!-- Process arrows -->
+  <path d="M289 277 H305" stroke="#52748e" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M546 277 H562" stroke="#52748e" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M803 277 H819" stroke="#52748e" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M1060 277 H1076" stroke="#16865b" stroke-width="3" marker-end="url(#arrowGreen)"/>
+
+  <!-- Data boundary -->
+  <rect x="40" y="402" width="1360" height="400" rx="24" fill="#eff6ff" fill-opacity="0.65" stroke="#60a5fa" stroke-width="2" stroke-dasharray="10 8"/>
+  <rect x="70" y="383" width="287" height="38" rx="19" fill="#1d4ed8"/>
+  <text x="92" y="408" class="whiteTitle">LOCAL OFFICE DATA BOUNDARY</text>
+  <text x="68" y="452" class="section">PROCESSING, REVIEW AND OFFICE STORAGE STAY WITHIN THE OFFICE WORKFLOW</text>
+
+  <!-- Local processing area -->
+  <rect x="76" y="480" width="655" height="270" rx="18" fill="#fff" stroke="#93c5fd" filter="url(#shadow)"/>
+  <text x="102" y="517" class="boxTitle">Local desktop application</text>
+  <text x="102" y="543" class="body">PDF reading • OCR • parsing • balance checks • staff review • export generation</text>
+  <rect x="102" y="576" width="282" height="72" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="122" y="604" class="boxTitle">Source PDF</text>
+  <text x="122" y="628" class="small">Read from staff-selected location</text>
+  <path d="M388 612 H416" stroke="#52748e" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="426" y="576" width="275" height="72" rx="12" fill="#ecfdf5" stroke="#86efac"/>
+  <text x="446" y="604" class="boxTitle">Generated output</text>
+  <text x="446" y="628" class="small">Excel workbook and optional Tally XML</text>
+  <rect x="102" y="674" width="599" height="46" rx="10" fill="#fefce8" stroke="#fde68a"/>
+  <text x="122" y="703" class="body">No external statement-processing service is part of the application workflow.</text>
+
+  <!-- Office data store -->
+  <rect x="770" y="480" width="594" height="270" rx="18" fill="#fff" stroke="#c4b5fd" filter="url(#shadow)"/>
+  <text x="796" y="517" class="boxTitle">Configured office folder + per-PC settings</text>
+  <text x="796" y="543" class="body">Shared office folder may be a protected network share.</text>
+  <rect x="796" y="572" width="250" height="58" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="812" y="596" class="boxTitle">Client records + settings</text>
+  <text x="812" y="617" class="small">Office configuration files</text>
+  <rect x="1074" y="572" width="260" height="58" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="1090" y="596" class="boxTitle">Encrypted PDF passwords</text>
+  <text x="1090" y="617" class="small">Protect office code and key files</text>
+  <rect x="796" y="650" width="250" height="58" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="812" y="674" class="boxTitle">Conversion log</text>
+  <text x="812" y="695" class="small">Contains sensitive activity metadata</text>
+  <rect x="1074" y="650" width="260" height="58" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="1090" y="674" class="boxTitle">Access controls required</text>
+  <text x="1090" y="695" class="small">Restrict folder, device and backup access</text>
+
+  <!-- Application to store relationship -->
+  <path d="M731 620 H760" stroke="#7c3aed" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="744" y="603" text-anchor="middle" class="small">office data</text>
+
+  <!-- Outcome strip -->
+  <rect x="56" y="828" width="1328" height="48" rx="14" fill="#102a43"/>
+  <text x="78" y="858" class="whiteTitle">BUSINESS OUTCOME</text>
+  <text x="285" y="858" class="whiteBody">Less manual entry</text>
+  <circle cx="421" cy="852" r="3" fill="#38bdf8"/>
+  <text x="442" y="858" class="whiteBody">Exceptions surfaced early</text>
+  <circle cx="655" cy="852" r="3" fill="#38bdf8"/>
+  <text x="676" y="858" class="whiteBody">Human review before export</text>
+  <circle cx="907" cy="852" r="3" fill="#38bdf8"/>
+  <text x="928" y="858" class="whiteBody">Lower reliance on external upload services</text>
+</svg>
