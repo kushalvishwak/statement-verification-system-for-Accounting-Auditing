@@ -76,13 +76,16 @@ For Indian CA practices, local/offline processing can help reduce reliance on ex
 ├── bankconv/                 # Core parsing, validation, and export logic
 ├── tests/                    # Validation and synthetic statement tests
 ├── windows_build/            # Windows packaging requirements and guidance
+├── docs/                     # Client-facing architecture overview
+├── assets/                   # Project branding and architecture diagrams
+│   ├── banner.svg
+│   ├── client-architecture.svg
+│   └── client-architecture.drawio
 ├── BUILD_ON_ONE_PC.bat       # One-time local build helper
 ├── run_app.py                # App entry point
 ├── README.md                 # Project overview and setup
 ├── README.txt                # Built-project notes
 ├── LICENSE                   # Apache 2.0 license
-└── assets/
-    └── banner.svg            # Project branding banner
 ```
 
 ## Installation and run
@@ -113,7 +116,7 @@ python run_app.py
 
 The banner above represents the project identity. You can replace it later with real screenshots from the app UI once you capture them.
 
-For a client-facing overview of the problem, workflow, components, and data boundaries, see the [Client Architecture Overview](docs/CLIENT_ARCHITECTURE.md).
+For a repository-based architecture with the processing flow, tech stack, storage boundaries, and build/test workflow, see the [Architecture Overview](docs/CLIENT_ARCHITECTURE.md). Its diagram is available as an [SVG](assets/client-architecture.svg) and editable [draw.io source](assets/client-architecture.drawio).
 
 ## Roadmap
 
