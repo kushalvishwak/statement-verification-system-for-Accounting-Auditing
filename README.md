@@ -4,7 +4,7 @@
   <img src="assets/banner.svg" alt="Statement Verification System banner" width="100%" />
 </p>
 
-A desktop application for finance and audit teams to convert bank statement PDFs into verified Excel reports with strong validation, offline processing, and minimal manual effort.
+A desktop application for finance and audit teams to convert bank statement PDFs into structured Excel reports, check transactions against running balances, and review exceptions. It is designed to work offline and reduce repetitive manual work.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB.svg)](https://www.python.org/)
@@ -26,10 +26,31 @@ Bank statements are often messy, inconsistent, and difficult to interpret. Manua
 - OCR fallback for scanned or image-based statements
 - Transaction extraction and classification
 - Balance verification and error highlighting
-- Client and password management in a secure local office setup
+- Client and password management for a configured office setup; remembered PDF passwords are encrypted
 - Excel export with summary sheets and grouped transaction views
 - Tally XML export support
 - Staff review workflow for correcting flagged entries
+
+## Data protection and confidentiality
+
+Bank statements can contain sensitive personal and financial information. The application is designed to reduce unnecessary exposure during processing:
+
+- **Offline processing:** statement reading, OCR, checking, and exports run on the user's computer. The application does not upload statement contents to a cloud service.
+- **Local control of files:** staff choose the source PDFs and where to save the generated Excel or Tally files. Keep those locations within approved, access-controlled office storage.
+- **Encrypted remembered PDF passwords:** passwords saved for reuse are encrypted using a key derived from the office code. Keep the office code private and protect the computers and application folder where the key is stored.
+- **Review before sharing:** balance checks and warning flags help staff find inconsistencies before output is used or sent to a client, auditor, or accounting system.
+
+### Important safeguards for CA and accounting firms
+
+This tool is one part of a data-protection process; it does not by itself prevent every leak or provide legal compliance. For safer use:
+
+1. Use office-managed computers with individual Windows accounts, screen locks, current security updates, and full-disk encryption where available.
+2. Restrict access to the shared office folder to staff who need it. Apply the same access controls to backups and exported files.
+3. Do not share the office code, copy the application folder to untrusted devices, or keep client PDFs and exports in public or personal cloud folders.
+4. Use strong device and network protections, and securely remove temporary or no-longer-needed client files according to office retention procedures.
+5. Review flagged transactions and verify the resulting workbook before relying on it or distributing it. The tool assists staff; it does not replace professional review.
+
+For Indian CA practices, local/offline processing can help reduce reliance on external document-upload services and support client confidentiality practices. Firms remain responsible for deciding their lawful basis, access controls, retention, security measures, and client-handling procedures under the laws and professional requirements applicable to them, including applicable data-protection requirements. This software is not a certification of compliance; seek qualified advice for your firm's obligations.
 
 ## Typical workflow
 
@@ -84,8 +105,8 @@ python run_app.py
 ## Important design notes
 
 - This project is built for trusted office use and works offline.
-- It keeps confidential financial data on local machines.
-- It includes secure password handling and office-wide shared configuration.
+- Statement processing is local; office settings and client-related records may be held in the configured shared office folder.
+- Remembered PDF passwords are encrypted, but office codes and the computers/application folders that store keys must still be protected.
 - It is designed for accountants, audit teams, and finance operations rather than general consumer PDF tools.
 
 ## Screenshots / branding
