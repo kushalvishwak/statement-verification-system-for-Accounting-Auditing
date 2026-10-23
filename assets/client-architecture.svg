@@ -1,203 +1,216 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1080" viewBox="0 0 1700 1080" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="1100" viewBox="0 0 1820 1100" role="img" aria-labelledby="title desc">
   <title id="title">Statement Verification System — architecture</title>
-  <desc id="desc">A local Windows desktop workflow that reads bank statement PDFs, extracts text or uses OCR, parses and verifies transactions, asks staff to review exceptions, and exports Excel or Tally XML. Office records, configuration, and build and test systems are shown separately.</desc>
+  <desc id="desc">A clean left-to-right view of the local Python desktop workflow: bank statement PDF, text extraction or local OCR, transaction interpretation, balance verification, staff review, and Excel or Tally export. Office data and build checks are shown separately.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-      <path d="M0 0L10 5 0 10Z" fill="#31536b"/>
+      <path d="M0 0L10 5 0 10Z" fill="#36576b"/>
     </marker>
-    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-      <path d="M0 0L10 5 0 10Z" fill="#28724f"/>
-    </marker>
-    <marker id="arrowOpen" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-      <path d="M1 1L9 5 1 9" fill="none" stroke="#718795" stroke-width="1.5"/>
+    <marker id="arrow-muted" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M1 1L9 5 1 9" fill="none" stroke="#7c8c96" stroke-width="1.5"/>
     </marker>
     <style>
-      .title { font: 700 32px 'Segoe UI', Arial, sans-serif; fill: #172d3d; }
-      .subtitle { font: 400 16px 'Segoe UI', Arial, sans-serif; fill: #526674; }
-      .section { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #466174; letter-spacing: 1px; }
-      .label { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #18384f; }
-      .body { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #334b5b; }
-      .small { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #627684; }
-      .edge { font: 700 11px 'Segoe UI', Arial, sans-serif; fill: #31536b; }
-      .card { fill: #fff; stroke: #59798b; stroke-width: 1.5; }
+      .title { font: 700 32px 'Segoe UI', Arial, sans-serif; fill: #182d3a; }
+      .subtitle { font: 400 16px 'Segoe UI', Arial, sans-serif; fill: #596d79; }
+      .section { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #476171; letter-spacing: 1px; }
+      .label { font: 700 16px 'Segoe UI', Arial, sans-serif; fill: #18384f; }
+      .body { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #394f5d; }
+      .small { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #627684; }
+      .edge { font: 700 12px 'Segoe UI', Arial, sans-serif; fill: #36576b; }
+      .card { fill: #fff; stroke: #8fa2ab; stroke-width: 1.5; }
     </style>
   </defs>
-  <rect width="1700" height="1080" fill="#f4f6f5"/>
-  <rect width="1700" height="126" fill="#fff"/>
-  <path d="M42 125.5H1658" stroke="#d8e0e3"/>
-  <text x="48" y="57" class="title">Statement Verification System</text>
-  <text x="50" y="89" class="subtitle">From a bank PDF to a checked, staff-reviewed accounting handoff</text>
-  <text x="1648" y="48" text-anchor="end" class="section">CURRENT IMPLEMENTATION</text>
-  <text x="1648" y="72" text-anchor="end" class="small">Python desktop app · Windows · local processing</text>
-  <text x="48" y="157" class="section">STATEMENT PROCESSING · EACH PAGE FOLLOWS THE BEST AVAILABLE READING PATH</text>
 
-  <rect x="210" y="184" width="1477" height="488" rx="12" fill="#fbfcfb" stroke="#728895" stroke-width="1.5" stroke-dasharray="8 6"/>
-  <rect x="232" y="171" width="508" height="25" fill="#f4f6f5"/>
-  <text x="240" y="189" class="section">LOCAL OFFICE WORKSTATION · PYTHON / TKINTER DESKTOP APPLICATION</text>
+  <rect width="1820" height="1100" fill="#fff"/>
+  <text x="910" y="58" text-anchor="middle" class="title">STATEMENT VERIFICATION SYSTEM</text>
+  <text x="910" y="88" text-anchor="middle" class="subtitle">Local desktop workflow for turning bank PDFs into checked, review-ready accounting data</text>
+  <text x="55" y="151" class="section">STATEMENT PROCESSING</text>
+  <text x="1765" y="151" text-anchor="end" class="small">Python · Tkinter · Windows · offline processing</text>
 
-  <!-- Staff and source PDF -->
-  <g stroke="#466174" stroke-width="3.2" fill="none" stroke-linecap="round">
-    <circle cx="48" cy="365" r="12" fill="#eaf0f2"/>
-    <path d="M48 378V416M29 391H67M48 416L32 438M48 416L64 438"/>
+  <rect x="228" y="185" width="1538" height="525" rx="14" fill="#fcfdfd" stroke="#9aabb2" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <rect x="250" y="172" width="540" height="25" fill="#fff"/>
+  <text x="258" y="190" class="section">LOCAL OFFICE WORKSTATION · NO CLOUD PROCESSING</text>
+
+  <!-- Staff and source document -->
+  <g transform="translate(48 397)" stroke="#526d7b" stroke-width="3" fill="none" stroke-linecap="round">
+    <circle cx="28" cy="13" r="10" fill="#eef3f5"/>
+    <path d="M28 24V58M11 37H45M28 58L14 77M28 58L42 77"/>
   </g>
-  <text x="48" y="459" text-anchor="middle" class="small">CA / staff</text>
-  <path d="M91 335H157L178 356V459H91Z" fill="#fff" stroke="#607989" stroke-width="1.5"/>
-  <path d="M157 335V356H178" fill="#e9eef1" stroke="#607989" stroke-width="1.5"/>
-  <rect x="100" y="383" width="68" height="20" rx="3" fill="#b43c36"/>
-  <text x="134" y="397" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">PDF</text>
-  <text x="134" y="423" text-anchor="middle" class="small">Bank statement</text>
-  <text x="134" y="441" text-anchor="middle" class="small">text or scan</text>
-  <path d="M68 396H88" fill="none" stroke="#31536b" stroke-width="2" marker-end="url(#arrow)"/>
-  <path d="M179 396H232" fill="none" stroke="#31536b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="76" y="496" text-anchor="middle" class="small">CA / staff</text>
+  <path d="M130 378H184L203 397V483H130Z" fill="#fff" stroke="#657e8a" stroke-width="1.6"/>
+  <path d="M184 378V397H203" fill="#edf2f4" stroke="#657e8a" stroke-width="1.4"/>
+  <rect x="139" y="414" width="55" height="20" rx="3" fill="#b7423d"/>
+  <text x="166.5" y="429" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">PDF</text>
+  <text x="166" y="456" text-anchor="middle" class="small">Bank statement</text>
+  <text x="166" y="474" text-anchor="middle" class="small">text or scan</text>
 
-  <!-- Desktop workflow -->
-  <rect x="235" y="320" width="156" height="152" rx="11" class="card"/>
-  <rect x="235" y="320" width="156" height="7" rx="3" fill="#355d76"/>
-  <rect x="296" y="339" width="34" height="34" fill="#fff"/>
-  <g transform="translate(298 342)">
+  <!-- Main directional flow -->
+  <path d="M104 445H126" fill="none" stroke="#36576b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <path d="M204 445H248" fill="none" stroke="#36576b" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Desktop app -->
+  <rect x="252" y="355" width="168" height="180" rx="12" class="card"/>
+  <rect x="252" y="355" width="168" height="7" rx="3" fill="#355d76"/>
+  <g transform="translate(317 374)">
     <path d="M2 1H14A5 5 0 0 1 19 6V12H10A5 5 0 0 0 5 17V19H2Z" fill="#3776ab"/>
     <path d="M26 27H14A5 5 0 0 1 9 22V16H18A5 5 0 0 0 23 11V9H26Z" fill="#ffd343"/>
     <circle cx="13" cy="6" r="1.3" fill="#fff"/>
     <circle cx="15" cy="22" r="1.3" fill="#fff"/>
   </g>
-  <text x="313" y="394" text-anchor="middle" class="label">Desktop workflow</text>
-  <text x="313" y="416" text-anchor="middle" class="small">Tkinter · app.py</text>
-  <text x="313" y="439" text-anchor="middle" class="body">Client, staff, files, period</text>
-  <text x="313" y="458" text-anchor="middle" class="body">Progress · review · export</text>
+  <text x="336" y="434" text-anchor="middle" class="label">Desktop app</text>
+  <text x="336" y="458" text-anchor="middle" class="small">Python · Tkinter</text>
+  <path d="M280 477H392" stroke="#d8e1e4"/>
+  <text x="336" y="499" text-anchor="middle" class="body">Select files and client</text>
+  <text x="336" y="519" text-anchor="middle" class="body">Review and export</text>
 
-  <!-- Per-page text decision and reading paths -->
-  <path d="M391 396H411" fill="none" stroke="#31536b" stroke-width="2" marker-end="url(#arrow)"/>
-  <polygon points="460,346 510,396 460,446 410,396" fill="#fff8e8" stroke="#b48b45" stroke-width="1.7"/>
-  <text x="460" y="392" text-anchor="middle" class="small" font-weight="700">Usable</text>
-  <text x="460" y="407" text-anchor="middle" class="small" font-weight="700">text?</text>
-  <path d="M460 346V292H548" fill="none" stroke="#31536b" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="475" y="282" class="edge">YES</text>
-  <path d="M460 446V492H548" fill="none" stroke="#31536b" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="475" y="483" class="edge">NO · SCAN</text>
-  <rect x="552" y="238" width="176" height="113" rx="10" fill="#eef5f7" stroke="#5b8796" stroke-width="1.4"/>
-  <path d="M627 248H647L655 256V278H627Z" fill="#fff" stroke="#b43c36" stroke-width="1.3"/>
-  <path d="M647 248V256H655" fill="none" stroke="#b43c36" stroke-width="1.2"/>
-  <text x="641" y="271" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="7" font-weight="700" fill="#b43c36">PDF</text>
-  <text x="640" y="298" text-anchor="middle" class="label">Digital page</text>
-  <text x="640" y="320" text-anchor="middle" class="small">pdfplumber · pdfminer.six</text>
-  <text x="640" y="340" text-anchor="middle" class="body">Extract positioned text</text>
-  <rect x="552" y="437" width="176" height="127" rx="10" fill="#eef5f7" stroke="#5b8796" stroke-width="1.4"/>
-  <g transform="translate(619 450)" fill="none" stroke="#7a5ac8" stroke-width="2">
-    <path d="M1 2H17M1 8H17M1 14H17M0 0V18M18 0V18"/>
-    <circle cx="10" cy="9" r="4" fill="#eef5f7"/>
-  </g>
-  <rect x="693" y="447" width="26" height="26" fill="#eef5f7"/>
-  <g fill="none" stroke-width="2.2" stroke-linecap="round">
-    <path d="M704 450A7 7 0 0 1 715 456" stroke="#e64b3c"/>
-    <path d="M715 460A7 7 0 0 1 704 468" stroke="#4b9c55"/>
-    <path d="M701 466A7 7 0 0 1 701 453" stroke="#4f80c8"/>
-  </g>
-  <text x="640" y="483" text-anchor="middle" class="label">Scanned page</text>
-  <text x="640" y="505" text-anchor="middle" class="small">pypdfium2 · Tesseract OCR</text>
-  <text x="640" y="528" text-anchor="middle" class="small">Pillow · NumPy · OpenCV</text>
-  <text x="640" y="548" text-anchor="middle" class="small">Clean, orient, read locally</text>
-  <path d="M728 294H750V372H769" fill="none" stroke="#31536b" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <path d="M728 501H750V428H769" fill="none" stroke="#31536b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- Text availability decision -->
+  <path d="M420 445H444" fill="none" stroke="#36576b" stroke-width="2" marker-end="url(#arrow)"/>
+  <polygon points="487,402 530,445 487,488 444,445" fill="#fff9ec" stroke="#b99a5e" stroke-width="1.7"/>
+  <text x="487" y="441" text-anchor="middle" class="small" font-weight="700">Usable</text>
+  <text x="487" y="457" text-anchor="middle" class="small" font-weight="700">text?</text>
 
-  <!-- Parse, verify and staff review -->
-  <rect x="774" y="321" width="177" height="158" rx="10" fill="#f2f5f3" stroke="#758b7d" stroke-width="1.4"/>
-  <text x="862" y="351" text-anchor="middle" class="label">Interpret</text>
-  <text x="862" y="373" text-anchor="middle" class="small">banks · layout · rows · tokens</text>
-  <text x="862" y="408" text-anchor="middle" class="body">Identify bank format</text>
-  <text x="862" y="430" text-anchor="middle" class="body">Build transaction rows</text>
-  <text x="862" y="452" text-anchor="middle" class="body">Parse dates, amounts, Dr/Cr</text>
-  <path d="M951 400H972" fill="none" stroke="#31536b" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="977" y="321" width="177" height="158" rx="10" fill="#f2f5f3" stroke="#758b7d" stroke-width="1.4"/>
-  <text x="1065" y="351" text-anchor="middle" class="label">Reconcile + enrich</text>
-  <text x="1065" y="373" text-anchor="middle" class="small">statement.py · enrich.py</text>
-  <text x="1065" y="408" text-anchor="middle" class="body">Merge · remove overlaps</text>
-  <text x="1065" y="430" text-anchor="middle" class="body">Check running balances</text>
-  <text x="1065" y="452" text-anchor="middle" class="body">Suggest party / group</text>
-  <path d="M1154 400H1175" fill="none" stroke="#31536b" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="1180" y="321" width="177" height="158" rx="10" fill="#fff8e8" stroke="#b48b45" stroke-width="1.4"/>
-  <g stroke="#8b6939" stroke-width="2" fill="none" stroke-linecap="round">
-    <circle cx="1268" cy="348" r="8" fill="#fff"/>
-    <path d="M1254 373C1255 362 1261 358 1268 358S1281 362 1282 373"/>
-  </g>
-  <text x="1268" y="397" text-anchor="middle" class="label">Staff review</text>
-  <text x="1268" y="419" text-anchor="middle" class="body">Inspect flags + source page</text>
-  <text x="1268" y="439" text-anchor="middle" class="body">Correct rows or explain</text>
-  <text x="1268" y="459" text-anchor="middle" class="body">Confirm reviewed exceptions</text>
-  <text x="1268" y="474" text-anchor="middle" class="small">Red issues block export</text>
-  <path d="M1357 400H1371" fill="none" stroke="#31536b" stroke-width="2" marker-end="url(#arrow)"/>
-  <polygon points="1416,347 1466,397 1416,447 1366,397" fill="#fff8e8" stroke="#b48b45" stroke-width="1.7"/>
-  <text x="1416" y="393" text-anchor="middle" class="small" font-weight="700">Ready to</text>
-  <text x="1416" y="408" text-anchor="middle" class="small" font-weight="700">export?</text>
-  <text x="1420" y="463" class="edge" fill="#28724f">YES</text>
-  <path d="M1466 397H1493" fill="none" stroke="#28724f" stroke-width="2" marker-end="url(#arrowGreen)"/>
-  <path d="M1416 447V536H1288V484" fill="none" stroke="#8e5635" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowOpen)"/>
-  <text x="1425" y="527" class="small">NO · review first</text>
-  <rect x="1498" y="322" width="168" height="157" rx="10" fill="#eaf4ed" stroke="#4f8064" stroke-width="1.5"/>
-  <text x="1582" y="348" text-anchor="middle" class="label">Export files</text>
-  <g transform="translate(1520 364)">
-    <path d="M0 0H22L30 8V40H0Z" fill="#fff" stroke="#37804b" stroke-width="1.5"/>
-    <path d="M22 0V8H30M5 15H25M5 21H25M5 27H25M5 33H25" fill="none" stroke="#37804b" stroke-width="1.3"/>
-    <path d="M9 15V34M16 15V34M22 15V34" stroke="#37804b" stroke-width="1"/>
-  </g>
-  <text x="1567" y="389" class="body" font-weight="700">Excel</text>
-  <text x="1567" y="406" class="small">openpyxl workbook</text>
-  <g transform="translate(1520 420)">
-    <rect x="0" y="0" width="30" height="27" rx="3" fill="#fff" stroke="#607989" stroke-width="1.4"/>
-    <path d="M7 7H23M7 13H23M7 19H17" stroke="#607989" stroke-width="1.4"/>
-    <path d="M20 17L24 21L29 14" fill="none" stroke="#28724f" stroke-width="2"/>
-  </g>
-  <text x="1567" y="438" class="body" font-weight="700">Tally XML</text>
-  <text x="1582" y="462" text-anchor="middle" class="small">Staff-selected folder</text>
-  <text x="264" y="625" class="small">Input PDFs stay at their selected locations; output files are saved to the folder chosen by staff.</text>
+  <!-- Digital PDF route -->
+  <path d="M487 402V318H552" fill="none" stroke="#36576b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="500" y="306" class="edge">YES</text>
+  <rect x="557" y="245" width="198" height="148" rx="12" fill="#f4f9fb" stroke="#7396a3" stroke-width="1.5"/>
+  <path d="M642 260H662L670 268V291H642Z" fill="#fff" stroke="#b7423d" stroke-width="1.5"/>
+  <path d="M662 260V268H670" fill="none" stroke="#b7423d" stroke-width="1.2"/>
+  <text x="656" y="284" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="7" font-weight="700" fill="#b7423d">PDF</text>
+  <text x="656" y="319" text-anchor="middle" class="label">Read PDF text</text>
+  <text x="656" y="344" text-anchor="middle" class="small">pdfplumber</text>
+  <text x="656" y="365" text-anchor="middle" class="small">pdfminer.six</text>
 
-  <!-- Data persistence boundary -->
-  <text x="48" y="716" class="section">SUPPORTING DATA · LOCAL OR OFFICE-CONTROLLED STORAGE</text>
-  <rect x="48" y="741" width="354" height="145" rx="10" class="card"/>
-  <path d="M69 769H95L103 778H125V819H69Z" fill="#e9f0f4" stroke="#607989" stroke-width="1.5"/>
-  <text x="141" y="775" class="label">Office folder</text>
-  <text x="141" y="799" class="body">Client / settings records</text>
-  <text x="141" y="820" class="body">Encrypted remembered passwords</text>
-  <text x="141" y="841" class="body">Conversion log · JSON / CSV</text>
-  <text x="69" y="868" class="small">Protect shared-folder access and backups.</text>
-  <rect x="424" y="741" width="331" height="145" rx="10" class="card"/>
-  <g transform="translate(448 770)" fill="none" stroke="#607989" stroke-width="2">
-    <rect x="0" y="0" width="37" height="35" rx="3"/>
-    <path d="M8 9H15M22 9H29M8 17H15M22 17H29M8 25H15M22 25H29"/>
+  <!-- Scanned PDF route -->
+  <path d="M487 488V566H552" fill="none" stroke="#36576b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="477" y="556" class="edge">NO · SCAN</text>
+  <rect x="557" y="497" width="198" height="165" rx="12" fill="#f4f9fb" stroke="#7396a3" stroke-width="1.5"/>
+  <g transform="translate(615 512)" fill="none" stroke="#7b64bd" stroke-width="2">
+    <path d="M1 2H23M1 10H23M1 18H23M0 0V22M24 0V22"/>
+    <circle cx="12" cy="11" r="5" fill="#f4f9fb"/>
   </g>
-  <text x="502" y="775" class="label">Per-PC configuration</text>
-  <text x="448" y="827" class="body">%APPDATA%\BankStatementTool</text>
-  <text x="448" y="850" class="small">Local config and key material</text>
-  <text x="448" y="870" class="small">Protect the application folder too.</text>
-  <rect x="777" y="741" width="356" height="145" rx="10" class="card"/>
-  <path d="M802 760H824L832 768H856V810H802Z" fill="#edf3ef" stroke="#607989" stroke-width="1.5"/>
-  <text x="875" y="775" class="label">Chosen output location</text>
-  <text x="802" y="827" class="body">Excel workbooks and Tally XML</text>
-  <text x="802" y="850" class="small">May contain sensitive client data.</text>
-  <text x="802" y="870" class="small">Use approved, access-controlled storage.</text>
-  <path d="M313 473V706H225V738" fill="none" stroke="#718795" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#arrowOpen)"/>
-  <text x="237" y="700" class="small">reads / writes records</text>
-  <path d="M313 473V710H590V738" fill="none" stroke="#718795" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#arrowOpen)"/>
-  <path d="M1582 479V713H955V738" fill="none" stroke="#718795" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#arrowOpen)"/>
-  <text x="48" y="922" class="small">Remembered PDF passwords are encrypted; this does not encrypt PDFs, all office records, or exported workbooks at rest.</text>
+  <g transform="translate(670 510)" fill="none" stroke-width="2.2" stroke-linecap="round">
+    <path d="M10 1A10 10 0 0 1 19 7" stroke="#e64b3c"/>
+    <path d="M19 12A10 10 0 0 1 10 21" stroke="#4b9c55"/>
+    <path d="M5 19A10 10 0 0 1 5 3" stroke="#4f80c8"/>
+  </g>
+  <text x="656" y="557" text-anchor="middle" class="label">Scan / image OCR</text>
+  <text x="656" y="581" text-anchor="middle" class="small">pypdfium2 · Tesseract</text>
+  <text x="656" y="603" text-anchor="middle" class="small">Pillow · NumPy · OpenCV</text>
+  <text x="656" y="635" text-anchor="middle" class="body">Clean and read locally</text>
 
-  <!-- Build and test, intentionally separate from statement processing -->
-  <rect x="48" y="950" width="1618" height="88" rx="10" fill="#fff" stroke="#c3d0d2" stroke-width="1.2"/>
-  <text x="72" y="981" class="section">BUILD &amp; QUALITY CHECKS</text>
-  <rect x="272" y="966" width="36" height="36" fill="#fff"/>
-  <g transform="translate(274 968)" fill="none" stroke="#2088ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Rejoin, parse, verify, review, export -->
+  <path d="M755 319H779V414H803" fill="none" stroke="#36576b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M755 579H779V476H803" fill="none" stroke="#36576b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="808" y="365" width="170" height="170" rx="12" fill="#f7f9f7" stroke="#8b9c8f" stroke-width="1.5"/>
+  <g transform="translate(877 382)" fill="none" stroke="#5b7a68" stroke-width="2">
+    <path d="M1 2H33M1 11H33M1 20H33"/>
+    <circle cx="8" cy="2" r="3" fill="#fff"/>
+    <circle cx="23" cy="11" r="3" fill="#fff"/>
+    <circle cx="15" cy="20" r="3" fill="#fff"/>
+  </g>
+  <text x="893" y="438" text-anchor="middle" class="label">Interpret</text>
+  <text x="893" y="463" text-anchor="middle" class="small">Bank layout + table rules</text>
+  <path d="M833 480H953" stroke="#dbe3de"/>
+  <text x="893" y="503" text-anchor="middle" class="body">Build transaction rows</text>
+  <text x="893" y="523" text-anchor="middle" class="body">Parse dates and amounts</text>
+
+  <path d="M978 450H1000" fill="none" stroke="#36576b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1005" y="365" width="170" height="170" rx="12" fill="#f7f9f7" stroke="#8b9c8f" stroke-width="1.5"/>
+  <g transform="translate(1072 382)" fill="none" stroke="#39815c" stroke-width="2">
+    <circle cx="17" cy="13" r="13"/>
+    <path d="M10 13L15 18L24 8" stroke-width="2.5"/>
+  </g>
+  <text x="1090" y="438" text-anchor="middle" class="label">Verify</text>
+  <text x="1090" y="463" text-anchor="middle" class="small">Merge · remove overlaps</text>
+  <path d="M1030 480H1150" stroke="#dbe3de"/>
+  <text x="1090" y="503" text-anchor="middle" class="body">Check running balances</text>
+  <text x="1090" y="523" text-anchor="middle" class="body">Flag exceptions</text>
+
+  <path d="M1175 450H1197" fill="none" stroke="#36576b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1202" y="365" width="178" height="170" rx="12" fill="#fffaf0" stroke="#b99a5e" stroke-width="1.5"/>
+  <g transform="translate(1272 382)" fill="none" stroke="#927442" stroke-width="2" stroke-linecap="round">
+    <circle cx="19" cy="9" r="8" fill="#fff"/>
+    <path d="M5 36C6 24 12 21 19 21S32 24 33 36" fill="#fff"/>
+  </g>
+  <text x="1291" y="438" text-anchor="middle" class="label">Staff review</text>
+  <text x="1291" y="463" text-anchor="middle" class="small">Inspect flags + source page</text>
+  <path d="M1227 480H1355" stroke="#eee3cc"/>
+  <text x="1291" y="503" text-anchor="middle" class="body">Correct or explain rows</text>
+  <text x="1291" y="523" text-anchor="middle" class="body">Red issues block export</text>
+
+  <path d="M1380 450H1403" fill="none" stroke="#36576b" stroke-width="2" marker-end="url(#arrow)"/>
+  <polygon points="1445,408 1487,450 1445,492 1403,450" fill="#fff9ec" stroke="#b99a5e" stroke-width="1.7"/>
+  <text x="1445" y="446" text-anchor="middle" class="small" font-weight="700">Ready to</text>
+  <text x="1445" y="462" text-anchor="middle" class="small" font-weight="700">export?</text>
+  <path d="M1487 450H1510" fill="none" stroke="#39815c" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1487" y="433" class="edge" fill="#39815c">YES</text>
+  <path d="M1445 492V625H1291V539" fill="none" stroke="#8e6542" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-muted)"/>
+  <text x="1456" y="613" class="small">NO · review first</text>
+
+  <rect x="1515" y="365" width="205" height="170" rx="12" fill="#f2f8f3" stroke="#71927b" stroke-width="1.5"/>
+  <text x="1617" y="397" text-anchor="middle" class="label">Accounting output</text>
+  <g transform="translate(1543 418)">
+    <path d="M0 0H27L36 9V49H0Z" fill="#fff" stroke="#37804b" stroke-width="1.5"/>
+    <path d="M27 0V9H36M6 17H30M6 24H30M6 31H30M6 38H30" fill="none" stroke="#37804b" stroke-width="1.2"/>
+    <path d="M12 17V39M20 17V39M27 17V39" stroke="#37804b" stroke-width="1"/>
+  </g>
+  <text x="1590" y="446" class="body" font-weight="700">Excel</text>
+  <text x="1590" y="465" class="small">openpyxl workbook</text>
+  <g transform="translate(1543 478)">
+    <path d="M0 0H36V32H0Z" fill="#fff" stroke="#607989" stroke-width="1.4"/>
+    <path d="M7 8H29M7 14H29M7 20H20" stroke="#607989" stroke-width="1.3"/>
+  </g>
+  <text x="1590" y="498" class="body" font-weight="700">Tally XML</text>
+  <text x="1617" y="522" text-anchor="middle" class="small">Staff-selected folder</text>
+
+  <text x="570" y="681" class="small">Original PDFs remain where staff selected them; generated files go to the folder selected for export.</text>
+
+  <!-- Supporting data and security boundary -->
+  <text x="55" y="759" class="section">SUPPORTING DATA · LOCAL OR OFFICE-CONTROLLED</text>
+  <rect x="245" y="782" width="430" height="125" rx="10" class="card"/>
+  <path d="M272 805H295L303 813H328V847H272Z" fill="#edf3f6" stroke="#607989" stroke-width="1.5"/>
+  <text x="348" y="812" class="label">Office folder</text>
+  <text x="348" y="837" class="body">Client / settings records · JSON / CSV log</text>
+  <text x="272" y="873" class="small">Remembered PDF passwords are encrypted.</text>
+  <text x="272" y="894" class="small">Other records and documents are not encrypted at rest.</text>
+
+  <rect x="700" y="782" width="430" height="125" rx="10" class="card"/>
+  <g transform="translate(728 807)" fill="none" stroke="#607989" stroke-width="2">
+    <rect x="0" y="0" width="38" height="37" rx="3"/>
+    <path d="M8 9H15M23 9H30M8 18H15M23 18H30M8 27H15M23 27H30"/>
+  </g>
+  <text x="790" y="812" class="label">Per-PC configuration</text>
+  <text x="728" y="863" class="body">%APPDATA%\BankStatementTool</text>
+  <text x="728" y="888" class="small">Local configuration and key material</text>
+
+  <rect x="1155" y="782" width="430" height="125" rx="10" class="card"/>
+  <path d="M1183 805H1206L1214 813H1239V847H1183Z" fill="#edf3ef" stroke="#607989" stroke-width="1.5"/>
+  <text x="1258" y="812" class="label">Chosen output location</text>
+  <text x="1183" y="863" class="body">Excel workbooks and Tally XML</text>
+  <text x="1183" y="888" class="small">May contain sensitive client financial data.</text>
+
+  <path d="M336 535V741H460V779" fill="none" stroke="#7c8c96" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrow-muted)"/>
+  <path d="M365 535V730H915V779" fill="none" stroke="#7c8c96" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrow-muted)"/>
+  <path d="M1618 535V779" fill="none" stroke="#7c8c96" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrow-muted)"/>
+  <text x="55" y="937" class="small">Offline processing reduces uploads, but does not prevent device access, copying, malware, or unsafe backups. Apply office access, retention, and device controls.</text>
+
+  <!-- Separate build and quality lane -->
+  <rect x="48" y="966" width="1724" height="96" rx="12" fill="#fbfcfc" stroke="#c6d1d5" stroke-width="1.3"/>
+  <text x="72" y="1001" class="section">BUILD &amp; QUALITY CHECKS</text>
+  <g transform="translate(332 982)" fill="none" stroke="#2088ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M16 5H10A5 5 0 0 0 5 10v1M16 27h6a5 5 0 0 0 5-5v-1M9 18l5 5M23 9l-5-5"/>
     <circle cx="5" cy="15" r="3" fill="#fff"/>
     <circle cx="27" cy="15" r="3" fill="#fff"/>
     <circle cx="16" cy="4" r="3" fill="#fff"/>
     <circle cx="16" cy="28" r="3" fill="#fff"/>
   </g>
-  <text x="318" y="980" class="label">GitHub Actions</text>
-  <text x="318" y="1005" class="small">Python 3.10 lint + pytest</text>
-  <path d="M600 968V1020" stroke="#d8e0e3"/>
-  <text x="626" y="981" class="label">Windows packaging</text>
-  <text x="626" y="1005" class="small">PyInstaller · optional local Tesseract bundle</text>
-  <path d="M1080 968V1020" stroke="#d8e0e3"/>
-  <text x="1106" y="981" class="label">Synthetic scenario tests</text>
-  <text x="1106" y="1005" class="small">Exercise bank layouts and edge cases; real samples remain optional</text>
-  <text x="48" y="1062" class="small">No application server or cloud processing tier is used. Offline operation reduces uploads; it does not replace device, access, backup, or retention controls.</text>
+  <text x="376" y="997" class="label">GitHub Actions</text>
+  <text x="376" y="1021" class="small">Python 3.10 · lint + pytest</text>
+  <path d="M682 983V1045" stroke="#d9e1e4"/>
+  <text x="714" y="997" class="label">Windows packaging</text>
+  <text x="714" y="1021" class="small">PyInstaller · optional local Tesseract bundle</text>
+  <path d="M1200 983V1045" stroke="#d9e1e4"/>
+  <text x="1232" y="997" class="label">Synthetic scenario tests</text>
+  <text x="1232" y="1021" class="small">Bank layouts and edge cases · real samples optional</text>
+  <text x="55" y="1085" class="small">The tool supports professional review; it does not produce an automatic audit opinion or replace it.</text>
 </svg>
