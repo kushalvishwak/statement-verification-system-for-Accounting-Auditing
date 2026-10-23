@@ -10,6 +10,21 @@ A desktop application for finance and audit teams to convert bank statement PDFs
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Offline-4CAF50.svg)]()
 
+## Architecture at a glance
+
+<p align="center">
+  <a href="assets/client-architecture.svg">
+    <img src="assets/client-architecture.svg" alt="Architecture diagram showing local PDF text extraction or OCR, transaction verification, staff review, and Excel or Tally export" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <strong>PDF in → local extraction → balance checks → staff review → accounting-ready output</strong><br />
+  <a href="assets/client-architecture.svg">View the full-size diagram</a> ·
+  <a href="assets/client-architecture.drawio">Edit the diagram in draw.io</a> ·
+  <a href="docs/CLIENT_ARCHITECTURE.md">Read the architecture details</a>
+</p>
+
 ## Why this project matters
 
 Bank statements are often messy, inconsistent, and difficult to interpret. Manual copying from PDF to Excel is slow and error-prone. This tool helps accounting teams:
@@ -116,7 +131,7 @@ python run_app.py
 
 The banner above represents the project identity. You can replace it later with real screenshots from the app UI once you capture them.
 
-For a repository-based architecture with the processing flow, tech stack, storage boundaries, and build/test workflow, see the [Architecture Overview](docs/CLIENT_ARCHITECTURE.md). Its diagram is available as an [SVG](assets/client-architecture.svg) and editable [draw.io source](assets/client-architecture.drawio).
+The architecture diagram is also featured near the top of this README, with links to the [full-size SVG](assets/client-architecture.svg), editable [draw.io source](assets/client-architecture.drawio), and [architecture details](docs/CLIENT_ARCHITECTURE.md).
 
 ## Roadmap
 
