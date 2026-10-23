@@ -1,0 +1,120 @@
+BANK STATEMENT TO EXCEL  -  STAFF GUIDE  (M A A R G & Associates)
+==================================================================
+
+The tool works without internet. Statements never leave the office.
+Do NOT use online PDF converters any more.
+
+EVERY TIME
+----------
+1. Open "BankStatementTool" from the desktop.
+2. Your name     : pick it from the list.
+3. Client        : type a few letters and pick the client.
+                   New client?  Click "New client" and type the name.
+                   (PAN, date of birth, mobile are optional - they help open locked PDFs.)
+4. PDF files     : click "Add PDF files..." and choose one or more statements.
+                   Several months or several accounts can be added together.
+5. Period        : leave blank to keep the statement's own period,
+                   or click "FY 2025-26" etc. to keep only that year.
+6. Click "Read and check statements" and wait. Scanned pages take longer.
+
+If a PDF is locked, the tool first tries the usual passwords by itself.
+If it still asks, type the password ONCE - it is remembered for that client on all PCs.
+
+Statements printed newest-first (many net-banking downloads) are put in date order
+automatically. Statements that print the date only once per day are handled too.
+
+The tool also reads, by itself:
+   - amounts written as "INR 94815", "Rs. 1,000", "₹1,000", without paise, with
+     western commas (100,000.00), in brackets (1,000.00), with a minus or + sign,
+     or with Dr / Cr before or after the figure
+   - one "Amount" column with a Dr/Cr or "Type" column, or with minus for debits
+   - Credit column printed before Debit, "0", "0.00" or "-" in the empty column
+   - dates like 01/04/2026, 01-04-26, 01-Apr-2026, 01 Apr 26, 2026-04-01, 01.04.2026,
+     date with time, and dates printed without the year (year taken from the period)
+   - Hindi / bilingual headings (दिनांक, विवरण, नामे, जमा, शेष, निकासी)
+   - statements with no balance column (checked against the bank's totals and
+     closing balance instead)
+A PDF that holds two different accounts is shown RED - make one PDF per account.
+
+SCANNED / PHOTOCOPIED STATEMENTS (Adobe Scan, CamScanner, photocopies)
+   - Pages without the table heading (HDFC prints it only on page 1) are read by
+     the position of the figures.
+   - If the right edge of the paper is cut, the balance loses its last digit(s).
+     The tool works the balance out from the amounts and keeps it only if it
+     agrees with every digit still visible. Balances marked * were worked out.
+   - If the left edge is cut, the date is taken from the Value Date column.
+   - Slightly tilted pages are handled (date and figures on different heights).
+   - If the file starts at page 13 (pages 1-12 not scanned) the tool says so in a
+     yellow note: ask the client for the complete statement.
+   - The closing balance is compared with the bank's "Statement Summary". If the
+     tool says the paise of the balances are uncertain, click "Change opening
+     balance" and type the opening from Tally / previous statement.
+   - RED rows on a scan are rows where a figure could not be read or does not
+     agree. Look at the picture of that line and type the figure.
+Ask clients to scan the FULL width of every page, all pages, in good light.
+
+THE REVIEW SCREEN
+-----------------
+Every row is proved against the bank's own running balance.
+
+   GREEN  = "OK": row ties to the balance. Nothing to do.
+   YELLOW = "Check": something to look at - a figure corrected from a scan, a date
+            outside the statement period, value date far from the date, or a row
+            edited by staff. Look at the PDF picture on the right.
+   RED    = "FIX": the row does not tie. Export is blocked until it is fixed.
+
+The screen opens on the first row to check. Click "Next row to check >" to jump
+to the next red (then yellow) row.
+
+To fix a RED row:
+   - The picture of that line from the PDF is shown on the right.
+   - Type the amount in the Debit box OR the Credit box (the side you type is kept),
+     and the Balance with Cr / Dr, exactly as printed. Click "Save and re-check".
+     The row turns green when it ties. Nothing else in the list moves.
+   - A row the reader missed completely: select the row above it and click
+     "Insert a missing row below".
+   - A heading or total read as a row by mistake: "Delete this row" (give a reason).
+   - Only if the PDF itself is like this: "Matches the PDF (confirm)" and write why.
+
+Notes at the top of the screen (FIX / CHECK) are about the whole statement,
+e.g. opening balance not printed, a page missing, bank totals not matching.
+"Change opening balance" lets you type the opening from the previous statement or Tally.
+
+You may also correct Party name, Group and Remark here (or later in Excel).
+A Group you choose is never changed by the tool.
+A balance marked * was not printed by the bank on that row; it is worked out from
+the amount and confirmed by the next printed balance.
+
+EXPORT
+------
+- Several accounts: choose one file with a sheet per account, one combined sheet,
+  or separate files.
+- Tick "Also make Tally XML" for bank vouchers. Give the Tally company name and the
+  bank ledger name exactly as in Tally (asked once per account, then remembered).
+  Import in Tally:  Gateway of Tally > Import > Transactions > choose the XML file.
+  Always try the FIRST import of a client on a backup company.
+- Click "Export to Excel". The file opens by itself.
+
+THE EXCEL FILE
+--------------
+Info            - bank, account, period, opening/closing, check result, notes
+Transactions    - all rows; Group is a drop-down; Remark is free text; filters are on
+Group summary   - totals per group (changes by itself when you change a Group)
+Monthly summary - month-wise opening, credits, debits, closing
+Cash summary    - cash deposits / withdrawals (incl. ATM), date-wise and month-wise
+Party summary   - party-wise receipts and payments
+
+TIPS FOR CLIENTS (to get faster, error-free conversion)
+-------------------------------------------------------
+- Ask for the statement downloaded from net banking / e-mailed by the bank.
+  This is read perfectly. Photos and scans take longer and may need fixing.
+- Do NOT "print to PDF" or re-save a statement with "Microsoft Print to PDF":
+  it turns the text into a picture. Send the original file as received.
+- If a photo is unavoidable: paper flat, good daylight, whole page in the frame,
+  use the scanner app's "Document" mode, one page per photo.
+
+SETTING UP MORE COMPUTERS
+-------------------------
+After the first computer is set up (shared folder + office code), copy the WHOLE
+program folder (C:\BankStatementTool) to the other computers. They open directly,
+with no questions.
