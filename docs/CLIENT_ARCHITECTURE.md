@@ -1,64 +1,80 @@
-# Client Architecture Overview
+# Statement Verification System — Architecture
 
-## What the system is for
-
-Accounting and audit teams often receive bank statements as PDFs. Copying transactions by hand into spreadsheets takes time and can introduce missed rows, wrong debit/credit sides, and balance errors.
-
-The Statement Verification System turns those statements into structured, reviewable data. It extracts transactions, checks them against the running balance, highlights items that need attention, and exports approved results to Excel or Tally XML.
+This overview reflects the current repository implementation. It is intended to help clients understand the workflow, the main software components, and where information is handled.
 
 ## Architecture diagram
 
-![Client architecture diagram](../assets/client-architecture.svg)
+![Repository-based architecture diagram](../assets/client-architecture.svg)
 
-## How a statement moves through the system
+Editable source: [client-architecture.drawio](../assets/client-architecture.drawio). Open it in the draw.io desktop app or import it into diagrams.net. The diagram uses native flowchart decisions, document and data-store shapes, directional process arrows, and dashed persistence links.
 
-1. **Staff selects the work:** choose the client, one or more statement PDFs, and an optional date range.
-2. **The desktop application reads the PDFs:** text-based pages are read directly. Scanned or photo pages use local OCR.
-3. **The reader interprets bank layouts:** common parsing logic is combined with bank-specific rules to identify transaction rows and statement details.
-4. **Transactions are checked and prepared:** overlapping files can be merged, repeated rows are handled, party/group details can be enriched, and running balances are checked.
-5. **A staff member reviews exceptions:** unclear or inconsistent rows are marked. Staff can inspect, correct, or confirm them. The application blocks Excel export while unresolved red issues remain.
-6. **The reviewed result is exported:** create an Excel workbook and, optionally, Tally XML. The user chooses where the output is saved.
+## The problem it addresses
 
-## Main building blocks
+Accounting and audit staff often receive bank statements as PDFs, while their review and accounting work needs structured transactions. Manual copying is repetitive and makes it easy to miss entries, transpose figures, or put a transaction on the wrong debit/credit side.
 
-| Building block | Purpose |
-| --- | --- |
-| Desktop application | Collects staff input, coordinates processing, shows progress, and provides the review and export screens. |
-| PDF and OCR reader | Reads embedded PDF text or uses local OCR for scanned pages. |
-| Bank layout reader | Applies general parsing and bank-specific rules to identify statement facts and transaction rows. |
-| Verification and enrichment | Merges related files, classifies transaction details, and checks debit/credit movement against running balances. |
-| Staff review | Makes uncertain results visible and allows staff to correct or confirm them before export. |
-| Excel and Tally exporters | Produces a multi-sheet Excel workbook and optional Tally-compatible XML. |
-| Office data store | Keeps client records, settings, remembered PDF passwords, and the conversion log in the configured office folder. |
+The application automates the reading and preparation work, then checks transaction movement against the bank's running balance. It surfaces unclear or inconsistent entries for staff review before Excel export. It is an assistive verification workflow, not an automatic audit opinion or a replacement for professional review.
 
-## Data boundary and protection
+## Runtime workflow
 
-- Statement reading, OCR, validation, and export generation run on the computer running the application. The application workflow does not upload statement contents to an external processing service.
-- The original PDFs stay at their selected locations; generated files go to the output location chosen by staff.
-- The configured shared office folder contains office data such as client records, settings, encrypted remembered-password entries, and the conversion log. It may be a network share, so it must be access-controlled like other confidential client records.
-- Remembered PDF passwords are encrypted. Protect the office code and the computers and application folders where key material is stored.
-- The client list, office settings, conversion log, source PDFs, and exported workbooks/XML should all be treated as sensitive. The application does not encrypt all of these files at rest.
-- Offline processing reduces the need to send statements to third-party document services, but does not prevent copying, malware, unauthorized local access, or unsafe sharing. Device security, folder permissions, backups, retention, and staff practices remain important.
+1. **Select the work.** A staff member chooses their name, client, PDF files, and optional date range in the Tkinter desktop app.
+2. **Read pages locally.** Each page is read as text when it has usable PDF text; otherwise, it is rendered by `pypdfium2` and processed with Tesseract OCR. Image cleanup, orientation correction, and photo handling use Pillow, NumPy, and OpenCV where available.
+3. **Interpret the statement.** The parser groups positioned words into lines and rows, reads date and amount formats, identifies table headings, and applies general or bank-specific rules.
+4. **Reconcile and enrich.** Related statements can be grouped and merged; overlapping rows are removed. Debit/credit direction and balances are checked. Party names and transaction groups are suggested from narration.
+5. **Review exceptions.** Staff can inspect the row and its source page, edit or add rows, or confirm an exception with a reason. Export stays disabled while unresolved red issues remain.
+6. **Export.** The application writes an Excel workbook with transaction and summary sheets and can optionally create Tally XML. Staff choose the output folder.
 
-## Value for accounting and audit teams
+## Components and technologies
 
-- **Less manual data entry:** converts transaction tables into a structured workbook.
-- **Earlier error detection:** balance checks flag inconsistencies for review instead of silently accepting them.
-- **More reviewable work:** source references, check notes, and a review step help staff focus on exceptions.
-- **Flexible accounting handoff:** Excel summaries support analysis; optional Tally XML supports import workflows.
-- **Lower external exposure:** local processing avoids uploading statements to an external conversion service as part of the normal workflow.
-- **Office workflow support:** client details and settings can be shared through a configured office folder.
+| Area | Implementation | Role |
+| --- | --- | --- |
+| Desktop workflow | Python 3, Tkinter (`bankconv/app.py`) | Client/staff selection, file and period input, progress, review UI, and export coordination. PDF processing runs in a worker thread while the UI remains responsive. |
+| PDF reading | `pdfplumber`, `pdfminer.six` | Reads text and positioned words from digital PDFs. |
+| Scanned pages | `pypdfium2`, Tesseract via `pytesseract`, Pillow, NumPy, OpenCV | Renders pages, performs local OCR, improves scan orientation/contrast, and re-reads uncertain figures. |
+| Statement interpretation | `banks.py`, `layout.py`, `rows.py`, `tokens.py`, `photo.py` | Detects supported bank layouts; groups words into lines and transaction rows; parses dates, amounts, debit/credit marks, headings, and photo-based tables. |
+| Verification and enrichment | `statement.py`, `enrich.py` | Handles ordering, merging, duplicate detection, opening/closing and running-balance checks, exception levels, party extraction, and suggested transaction groups. |
+| Office records | `store.py`; JSON and CSV files | Stores client records, settings, encrypted remembered-PDF-password entries, and a conversion log in the configured office folder. Per-PC configuration and key material are stored locally. |
+| Excel output | `openpyxl` (`excel_out.py`) | Creates Info, Transactions, Monthly, Cash, Party, and Group summary sheets, with review notes and validation formatting. |
+| Tally output | Python standard-library XML escaping (`tally_out.py`) | Creates optional Tally voucher XML using configured company, bank, and ledger names. |
 
-## Scope and responsibility
+## Data locations and boundaries
 
-The application assists with statement processing; it does not certify that extracted data is correct, replace professional review, or guarantee security or legal compliance. Staff should verify the PDF against the results before relying on or distributing an export. Each firm should apply its own access, retention, backup, and incident-response procedures and assess applicable legal and professional requirements.
+- **No application server or cloud processing tier:** PDF reading, OCR, checks, and export generation run on the workstation. The application does not send statement contents to an external processing service.
+- **Input PDFs:** read from paths selected by staff. The application does not place the original PDFs in its office data folder.
+- **Generated files:** written to the output directory selected in the app. Excel workbooks and Tally XML can contain sensitive client financial details.
+- **Shared office folder:** stores `office.json`, `clients.json`, `passwords.json`, `settings.json`, and `conversion_log.csv`. This can be a shared network location; its permissions and backups must be controlled by the office.
+- **Per-PC files:** `%APPDATA%\BankStatementTool\this_pc.json` stores local configuration/key material. Setup also writes `office_link.json` alongside the program so the folder can be copied to other PCs; protect that program folder as sensitive too.
+- **Password protection scope:** remembered PDF passwords are encrypted using an office-code-derived key. This does not mean all office records, PDFs, exports, or local configuration are encrypted at rest.
+- **Operational security:** offline processing reduces exposure to online converters but does not prevent unauthorized device access, copying, malware, insecure backups, or unsafe sharing. Device security, folder access, retention, and staff procedures remain necessary.
 
-## Implementation map
+## Build, testing, and distribution
 
-- `bankconv/app.py` — desktop workflow, review interface, and export coordination
-- `bankconv/extract.py` — PDF text extraction and OCR
-- `bankconv/banks.py`, `bankconv/layout.py`, `bankconv/rows.py` — bank and transaction layout interpretation
-- `bankconv/statement.py`, `bankconv/enrich.py` — statement checks, merging, and transaction enrichment
-- `bankconv/store.py` — office data and remembered-password storage
-- `bankconv/excel_out.py`, `bankconv/tally_out.py` — Excel and Tally XML output
+- `BUILD_ON_ONE_PC.bat` creates a Python 3.8 virtual environment, installs pinned Windows dependencies, optionally runs the scenario tests when sample PDFs are present, and uses PyInstaller to package the desktop app. It can bundle a local Tesseract installation.
+- After packaging, the `dist\BankStatementTool` folder is copied to office PCs. Normal statement processing does not require internet access; initial dependency installation/build does.
+- `tests\make_synthetic.py` and `tests\make_variations.py` generate synthetic PDFs. The test runners exercise bank-layout and edge-case behavior; real sample statements are optional and are not included in the repository.
+- `.github/workflows/python-app.yml` configures GitHub Actions to run Python 3.10 linting and pytest on pushes and pull requests targeting `main`.
 
+## Business value
+
+- Reduces repeated manual copying from PDF to spreadsheet.
+- Checks transaction amounts against running balances and makes exceptions visible.
+- Supports more than one statement file and common statement-format variations.
+- Gives staff a review step and produces Excel summaries for handoff.
+- Offers optional Tally XML generation.
+- Keeps statement processing local, reducing the need to upload client statements to third-party conversion sites.
+
+## Important limits
+
+OCR and layout parsing can misread unusual or poor-quality statements; flagged rows need human attention. A row that balances is not proof that its narration or business classification is correct. Staff should compare the result with the source PDF and review the workbook before using or sharing it. The product does not itself guarantee data security, legal compliance, or audit accuracy.
+
+## Repository map
+
+- `run_app.py`, `bankconv/__main__.py` — application launchers
+- `bankconv/app.py` — desktop workflow and review screens
+- `bankconv/extract.py`, `bankconv/photo.py` — PDF, OCR, scan, and photo reading
+- `bankconv/banks.py`, `bankconv/layout.py`, `bankconv/rows.py`, `bankconv/tokens.py` — layout interpretation
+- `bankconv/statement.py`, `bankconv/enrich.py` — verification, merging, and classification
+- `bankconv/store.py` — office and per-PC data
+- `bankconv/excel_out.py`, `bankconv/tally_out.py` — output generation
+- `tests/` — synthetic statement generation and scenario runners
+- `windows_build/`, `BUILD_ON_ONE_PC.bat` — Windows dependencies, staff instructions, and packaging
+- `.github/workflows/` — repository CI workflow
