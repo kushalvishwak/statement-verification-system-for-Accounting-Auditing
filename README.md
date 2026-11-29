@@ -4,7 +4,7 @@
   <img src="assets/banner.svg" alt="Statement Verification System banner" width="100%" />
 </p>
 
-A desktop application for finance and audit teams to convert bank statement PDFs into structured Excel reports, check transactions against running balances, and review exceptions. It is designed to work offline and reduce repetitive manual work.
+A desktop application that helps finance and audit teams turn bank statement PDFs into structured Excel reports, verify transactions against running balances, and review exceptions. It is designed for offline use, straightforward setup, and reliable professional review.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB.svg)](https://www.python.org/)
